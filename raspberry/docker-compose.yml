@@ -1,0 +1,16 @@
+# Gépfüggetlen alapbeállítás: bármilyen gépen fut, ahol van Docker.
+# Raspberry Pi-n ezt egészíti ki a docker-compose.pi.yml (lásd README).
+services:
+  camera-server:
+    build: .
+    restart: always
+    ports:
+      # Csak a saját gépről érhető el, kívülről kizárólag a tailscale serve HTTPS proxyján át
+      - "127.0.0.1:5000:5000"
+    environment:
+      # A konténeren belül minden címen figyel, a tényleges korlát a fenti port beállítás
+      - HOST=0.0.0.0
+    volumes:
+      - ./config.json:/app/config.json
+      # A felvételek helye az ARCHIVE_PATH változóval módosítható
+      - ${ARCHIVE_PATH:-./felvetelek}:/app/archivum
