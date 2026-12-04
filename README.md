@@ -34,8 +34,7 @@ Webes-megfigyelorendszer/
     ├── config.json         # Kamera config (gitignore-ban!)
     ├── config.example.json # Sablon
     ├── Dockerfile
-    ├── docker-compose.yml     # Gépfüggetlen alapbeállítás
-    ├── docker-compose.pi.yml  # Raspberry Pi kiegészítés
+    ├── docker-compose.yml  # Gépfüggetlen beállítás
     ├── requirements.txt
     ├── templates/
     └── static/
@@ -148,12 +147,12 @@ Az eseménynapló 5 MB-nál új fájlt kezd, az előző `events.log.1` néven ma
 
 ## Raspberry Pi kiegészítés
 
-### 1. Pi-s beállítások bekapcsolása
+### Felvételek USB-s tárolóra
 
-Az alábbi sor után a sima `docker compose` parancsok a Pi-s kiegészítést is használják: a felvételek az `archivum` mappába kerülnek (ide csatold az USB-s tárolót).
+A Pi-n külön compose-fájl nem kell. A felvételek helyét a `.env` fájlban az `ARCHIVE_PATH` adja meg, ezt az USB-s tároló csatolási pontjára kell állítani:
 
 ```bash
-echo "COMPOSE_FILE=docker-compose.yml:docker-compose.pi.yml" > .env
+echo "ARCHIVE_PATH=/mnt/usb/felvetelek" > .env
 ```
 
 A kódoló itt is szoftveres (`libx264`). A hardveres `h264_v4l2m2m` kódoló nincs támogatva: Raspberry Pi 3 B+-on kipróbálva lejátszhatatlan fájlokat készített.

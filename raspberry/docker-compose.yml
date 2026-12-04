@@ -1,5 +1,5 @@
 # Gépfüggetlen alapbeállítás: bármilyen gépen fut, ahol van Docker.
-# Raspberry Pi-n ezt egészíti ki a docker-compose.pi.yml (lásd README).
+# Raspberry Pi-n a felvételek helyét az ARCHIVE_PATH adja meg (lásd README).
 services:
   camera-server:
     build: .
