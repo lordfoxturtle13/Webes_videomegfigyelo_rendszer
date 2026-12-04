@@ -550,6 +550,7 @@ def login():
             clear_password_attempts(request.remote_addr)
             session["authenticated"] = True
             session.permanent = True
+            log_system_event(f"[BELÉPÉS] {request.remote_addr} sikeres bejelentkezés")
             return redirect(url_for("index"))
         log_system_event(f"[HIBÁS JELSZÓ] {request.remote_addr}")
         error = "Hibás jelszó"
@@ -558,13 +559,14 @@ def login():
 
 @app.route("/logout", methods=["POST"])
 def logout():
+    if session.get("authenticated"):
+        log_system_event(f"[KILÉPÉS] {request.remote_addr} kijelentkezett")
     session.clear()
     return redirect(url_for("login"))
 
 
 @app.route("/")
 def index():
-    log_system_event(f"[BELÉPÉS] {request.remote_addr} megnyitotta az oldalt")
     return render_template("index.html", cameras=CAMERAS)
 
 
