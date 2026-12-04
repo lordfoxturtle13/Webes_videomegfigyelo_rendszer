@@ -23,7 +23,7 @@ Több kamerás megfigyelőrendszer ESP32-CAM és Luckfox kamerákkal. A szerver 
 ## Projekt struktúra
 
 ```
-ESP32-RPi-Camera-System/
+Webes-megfigyelorendszer/
 ├── esp32_cam/              # ESP32-CAM firmware leírása (ESP32CAM-RTSP)
 │   ├── README.md           # Forrás, módosítások, végpontok, biztonsági megjegyzések
 │   └── settings.example.h  # Beállítófájl sablon, jelszavak nélkül
@@ -58,8 +58,8 @@ newgrp docker
 ### 2. Repo klónozása
 
 ```bash
-git clone https://github.com/lordfoxturtle13/ESP32-RPi-Camera-System
-cd ESP32-RPi-Camera-System/raspberry
+git clone https://github.com/lordfoxturtle13/Webes-megfigyelorendszer
+cd Webes-megfigyelorendszer/raspberry
 ```
 
 ### 3. Konfiguráció
